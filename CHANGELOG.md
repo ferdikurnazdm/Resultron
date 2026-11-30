@@ -4,6 +4,42 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [fa-v1.0.4] - 2026-11-30
+
+### Added
+
+- Resolved SonarQube Cloud code quality issues across the repository, improving code maintainability, reliability, and compliance with .NET coding standards while preserving existing functionality and test coverage.
+
+## [1.7.5] - 2026-11-30
+
+### Added
+
+- Resolved SonarQube Cloud code quality issues across the repository, improving code maintainability, reliability, and compliance with .NET coding standards while preserving existing functionality and test coverage.
+
+## [fa-v1.0.3] - 2026-11-27
+
+### Added
+
+- Added documentation on code quality standards and SonarQube Cloud integration to improve project maintainability and code quality transparency.
+
+## [1.7.4] - 2026-11-27
+
+### Added
+
+- Added documentation on code quality standards and SonarQube Cloud integration to improve project maintainability and code quality transparency.
+
+## [fa-v1.0.2] - 2026-11-27
+
+### Added
+
+- Pinned the `NuGet/login` GitHub Action to a full commit SHA to improve CI/CD security and ensure reproducible workflows. (#18, #19)
+
+## [1.7.3] - 2026-11-27
+
+### Added
+
+- Pinned the `NuGet/login` GitHub Action to a full commit SHA to improve CI/CD security and ensure reproducible workflows. (#18, #19)
+
 ## [fa-v1.0.1] - 2026-10-30
 
 ### Added
@@ -259,6 +295,12 @@ All notable changes to this project will be documented in this file.
 - Removed `reports/` folder.
 
 [unreleased]: https://github.com/ferdikurnazdm/Resultron/
+[fa-v1.0.4]: https://github.com/ferdikurnazdm/Resultron/releases/tag/fa-v1.0.4
+[1.7.5]: https://github.com/ferdikurnazdm/Resultron/releases/tag/v1.7.5
+[fa-v1.0.3]: https://github.com/ferdikurnazdm/Resultron/releases/tag/fa-v1.0.3
+[1.7.4]: https://github.com/ferdikurnazdm/Resultron/releases/tag/v1.7.4
+[fa-v1.0.2]: https://github.com/ferdikurnazdm/Resultron/releases/tag/fa-v1.0.2
+[1.7.3]: https://github.com/ferdikurnazdm/Resultron/releases/tag/v1.7.3
 [fa-v1.0.1]: https://github.com/ferdikurnazdm/Resultron/releases/tag/fa-v1.0.1
 [1.7.2]: https://github.com/ferdikurnazdm/Resultron/releases/tag/v1.7.2
 [fa-v1.0.0]: https://github.com/ferdikurnazdm/Resultron/releases/tag/fa-v1.0.0
