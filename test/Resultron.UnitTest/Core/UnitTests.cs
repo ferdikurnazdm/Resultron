@@ -169,7 +169,10 @@ public sealed class UnitTests
     public void IEquatable_Equals_Should_Return_True()
     {
         // Arrange
+#pragma warning disable CA1859 // Intentionally testing the IEquatable<Unit> interface contract.
         IEquatable<Unit> first = Unit.Value;
+#pragma warning restore CA1859
+
         Unit second = default;
 
         // Act
@@ -201,8 +204,10 @@ public sealed class UnitTests
     public void Generic_Comparable_Should_Return_Zero()
     {
         // Arrange
+#pragma warning disable CA1859 // Intentionally testing the IComparable<Unit> interface contract.
         IComparable<Unit> comparable =
             Unit.Value;
+#pragma warning restore CA1859
 
         // Act
         int result =
@@ -235,8 +240,10 @@ public sealed class UnitTests
     public void NonGeneric_Comparable_Should_Return_Zero_When_Object_Is_Unit()
     {
         // Arrange
+#pragma warning disable CA1859 // Intentionally testing the non-generic IComparable interface contract.
         IComparable comparable =
             Unit.Value;
+#pragma warning restore CA1859
 
         object other =
             new Unit();

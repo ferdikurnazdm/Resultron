@@ -132,7 +132,7 @@ public sealed class BaseResultTests
     {
         // Act
         Action action = () =>
-            new TestResult(
+            _ = new TestResult(
                 isSuccess: true,
                 error: TestError);
 
@@ -147,7 +147,7 @@ public sealed class BaseResultTests
     {
         // Act
         Action action = () =>
-            new TestResult(
+            _ = new TestResult(
                 isSuccess: false,
                 error: Error.None);
 
@@ -171,7 +171,7 @@ public sealed class BaseResultTests
                 error: Error.None);
 
         // Act
-        IBaseResult baseResult = result;
+        BaseResult baseResult = result;
 
         // Assert
         baseResult.Should().NotBeNull();

@@ -143,7 +143,9 @@ public sealed class ResultTests
         Result result = Result.Success();
 
         // Act
+#pragma warning disable CA1859 // Intentionally testing the IBaseResult interface contract.
         IBaseResult baseResult = result;
+#pragma warning restore CA1859
 
         // Assert
         baseResult.Should().NotBeNull();
@@ -173,7 +175,9 @@ public sealed class ResultTests
         Result result = Result.Failure(TestError);
 
         // Act
+#pragma warning disable CA1859 // Intentionally testing the IBaseResult interface contract.
         IBaseResult baseResult = result;
+#pragma warning restore CA1859
 
         // Assert
         baseResult.IsFailure.Should().BeTrue();
