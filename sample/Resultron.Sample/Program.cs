@@ -7,7 +7,7 @@ var service = new UserService(repository);
 
 Console.WriteLine("=== Kullanıcı Oluşturma ===");
 
-var createResult = service.Create(
+var createResult = await service.CreateAsync(
     "Arda Terekeci",
     "arda@example.com");
 
@@ -27,7 +27,7 @@ createResult.Match(
         return Unit.Value;
     });
 
-var duplicateResult = service.Create(
+var duplicateResult = await service.CreateAsync(
     "Başka Biri",
     "arda@example.com");
 
@@ -45,7 +45,7 @@ duplicateResult.Match(
         return Unit.Value;
     });
 
-var invalidResult = service.Create(
+var invalidResult = await service.CreateAsync(
     "A",
     "a@example.com");
 
@@ -68,7 +68,7 @@ Console.WriteLine("\n=== Kullanıcı Getirme ===");
 
 var userId = createResult.Value.Id;
 
-var getResult = service.GetById(userId);
+var getResult = await service.GetByIdAsync(userId);
 
 getResult.Match(
     onSuccess: user =>
@@ -87,7 +87,7 @@ getResult.Match(
     });
 
 
-var notFoundResult = service.GetById(
+var notFoundResult = await service.GetByIdAsync(
     Guid.NewGuid());
 
 notFoundResult.Match(
@@ -108,7 +108,7 @@ notFoundResult.Match(
 Console.WriteLine(
     "\n=== İsim Güncelleme (Map + Bind zinciri) ===");
 
-var updateResult = service.UpdateName(
+var updateResult = await service.UpdateNameAsync(
     userId,
     "Arda T.");
 
@@ -129,7 +129,7 @@ updateResult.Match(
     });
 
 
-var invalidUpdateResult = service.UpdateName(
+var invalidUpdateResult = await service.UpdateNameAsync(
     userId,
     "X");
 
@@ -150,7 +150,7 @@ invalidUpdateResult.Match(
 
 Console.WriteLine("\n=== Kullanıcı Silme ===");
 
-var deleteResult = service.Delete(userId);
+var deleteResult = await service.DeleteAsync(userId);
 
 deleteResult.Match(
     onSuccess: () =>
@@ -169,7 +169,7 @@ deleteResult.Match(
     });
 
 
-var deleteAgainResult = service.Delete(userId);
+var deleteAgainResult = await service.DeleteAsync(userId);
 
 deleteAgainResult.Match(
     onSuccess: () =>
@@ -257,10 +257,6 @@ var asyncUpdateResult = await asyncCreateResult
             "Async Güncellendi");
     });
 
-
-// MatchAsync artık Task<Result<T>> extension'ı.
-// Elimizde Result<T> olduğu için Task.FromResult ile Task'e çeviriyoruz.
-
 _ = await Task.FromResult(asyncUpdateResult)
     .MatchAsync(
         onSuccess: user =>
@@ -280,8 +276,6 @@ _ = await Task.FromResult(asyncUpdateResult)
 
 
 Console.WriteLine("\n=== Async Map ===");
-
-// Map sonucu string olduğu için Result<string>.
 
 var userNameResult =
     await asyncCreateResult.MapAsync(

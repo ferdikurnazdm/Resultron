@@ -8,89 +8,98 @@ public sealed class UserService
 {
     private readonly IUserRepository _repository;
 
-    public UserService(IUserRepository repository) => _repository = repository;
-
-    // Validation → Email check → Create → zincir örneği
-    public Result<User> Create(string name, string email)
+    public UserService(IUserRepository repository)
     {
-        return ValidateName(name)
+        ArgumentNullException.ThrowIfNull(repository);
+        _repository = repository;
+    }
+
+    public async Task<Result<User>> CreateAsync(
+        string name,
+        string email)
+    {
+        return await ValidateName(name)
             .Bind(() => ValidateEmail(email))
-            .Bind(() => CheckEmailUniqueness(email))
-            .Bind(() => SaveUser(name, email));
+            .BindAsync(() => CheckEmailUniquenessAsync(email))
+            .BindAsync<User>(() => SaveUserAsync(name, email));
     }
 
-    public Result<User> GetById(Guid id) => _repository.GetById(id);
+    public Task<Result<User>> GetByIdAsync(Guid id)
+        => _repository.GetByIdAsync(id);
 
-    public Result<List<User>> GetAll() => _repository.GetAll();
+    public Task<Result<List<User>>> GetAllAsync()
+        => _repository.GetAllAsync();
 
-    // Map örneği — User'ı güncelleyip geri döndürüyor
-    public Result<User> UpdateName(Guid id, string newName)
+    public async Task<Result<User>> UpdateNameAsync(
+        Guid id,
+        string newName)
     {
-        return ValidateName(newName)
-            .Bind(() => _repository.GetById(id))
-            .Map(user => new User(user.Id, newName, user.Email, user.CreatedAt))
-            .Bind(_repository.Update);
+        var validationResult = ValidateName(newName);
+
+        if (validationResult.IsFailure)
+            return Result<User>.Failure(UserErrors.InvalidName);
+
+        var userResult = await _repository.GetByIdAsync(id);
+
+        if (userResult.IsFailure)
+            return userResult;
+
+        var user = userResult.Value;
+
+        var updatedUser = new User(
+            user.Id,
+            newName,
+            user.Email,
+            user.CreatedAt);
+
+        return await _repository.UpdateAsync(updatedUser);
     }
 
-    public Result Delete(Guid id)
+    public async Task<Result> DeleteAsync(Guid id)
     {
-        return _repository.GetById(id)
-            .Bind(user => _repository.Delete(user.Id));
+        var result = await _repository.GetByIdAsync(id);
+
+        return await result.BindAsync(
+            user => _repository.DeleteAsync(user.Id));
     }
 
     // --- Private helpers ---
 
     private static Result ValidateName(string name)
     {
-        return name.Length >= 2
+        return !string.IsNullOrWhiteSpace(name) &&
+               name.Length >= 2
             ? Result.Success()
             : Result.Failure(UserErrors.InvalidName);
     }
 
     private static Result ValidateEmail(string email)
     {
-        return email.Contains('@')
+        return !string.IsNullOrWhiteSpace(email) &&
+               email.Contains('@')
             ? Result.Success()
             : Result.Failure(UserErrors.InvalidEmail);
     }
 
-    private Result CheckEmailUniqueness(string email)
+    private async Task<Result> CheckEmailUniquenessAsync(
+        string email)
     {
-        return _repository.EmailExists(email)
-            ? Result.Failure(UserErrors.EmailAlreadyExists(email))
+        return await _repository.IsEmailExistsAsync(email)
+            ? Result.Failure(
+                UserErrors.EmailAlreadyExists(email))
             : Result.Success();
     }
 
-    private Result<User> SaveUser(string name, string email)
+    private Task<Result<User>> SaveUserAsync(
+        string name,
+        string email)
     {
-        var user = new User(Guid.NewGuid(), name, email, DateTime.UtcNow);
-        return _repository.Add(user);
-    }
+        var user = new User(
+            Guid.NewGuid(),
+            name,
+            email,
+            DateTime.UtcNow);
 
-    public async Task<Result<User>> CreateAsync(
-    string name,
-    string email)
-    {
-        await Task.Delay(50);
-
-        return Create(name, email);
-    }
-
-
-    public async Task<Result<User>> UpdateNameAsync(
-        Guid id,
-        string name)
-    {
-        await Task.Delay(50);
-
-        return UpdateName(id, name);
-    }
-
-
-    public async Task<Result<User>> GetByIdAsync(Guid id)
-    {
-        await Task.Delay(50);
-
-        return GetById(id);
+        return _repository.AddAsync(user);
     }
 }
