@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class BeFailureSnippets
+public static class BeFailureSnippets
 {
     // Non-Generic Result
 
-    public void BeFailure()
+    public static void BeFailure()
     {
         // Arrange
         Result result = Result.Failure(new Error(
@@ -20,7 +20,7 @@ public sealed class BeFailureSnippets
         result.Should().BeFailure();
     }
 
-    public void BeFailureWithReason()
+    public static void BeFailureWithReason()
     {
         // Arrange
         Result result = Result.Failure(new Error(
@@ -32,7 +32,7 @@ public sealed class BeFailureSnippets
             "the operation should fail when the input is invalid");
     }
 
-    public void BeFailureWithFormattedReason()
+    public static void BeFailureWithFormattedReason()
     {
         // Arrange
         int userId = -1;
@@ -49,7 +49,7 @@ public sealed class BeFailureSnippets
 
     // Generic Result<T>
 
-    public void GenericBeFailure()
+    public static void GenericBeFailure()
     {
         // Arrange
         Result<int> result = Result<int>.Failure(new Error(
@@ -60,7 +60,7 @@ public sealed class BeFailureSnippets
         result.Should().BeFailure();
     }
 
-    public void GenericBeFailureWithReason()
+    public static void GenericBeFailureWithReason()
     {
         // Arrange
         Result<string> result = Result<string>.Failure(new Error(
@@ -72,7 +72,7 @@ public sealed class BeFailureSnippets
             "the operation should fail when the input is invalid");
     }
 
-    public void GenericBeFailureWithFormattedReason()
+    public static void GenericBeFailureWithFormattedReason()
     {
         // Arrange
         int userId = -1;

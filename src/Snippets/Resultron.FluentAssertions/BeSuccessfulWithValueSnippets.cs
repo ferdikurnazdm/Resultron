@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class BeSuccessfulWithValueSnippets
+public static class BeSuccessfulWithValueSnippets
 {
     // Generic Result<T>
 
-    public void BeSuccessfulWithValue()
+    public static void BeSuccessfulWithValue()
     {
         // Arrange
         Result<int> result = Result<int>.Success(42);
@@ -18,7 +18,7 @@ public sealed class BeSuccessfulWithValueSnippets
         result.Should().BeSuccessfulWithValue();
     }
 
-    public void BeSuccessfulWithValueWithReason()
+    public static void BeSuccessfulWithValueWithReason()
     {
         // Arrange
         Result<string> result = Result<string>.Success(
@@ -29,7 +29,7 @@ public sealed class BeSuccessfulWithValueSnippets
             because: "the operation should return a valid value");
     }
 
-    public void BeSuccessfulWithExpectedValue()
+    public static void BeSuccessfulWithExpectedValue()
     {
         // Arrange
         Result<int> result = Result<int>.Success(42);
@@ -39,7 +39,7 @@ public sealed class BeSuccessfulWithValueSnippets
             expectedValue: 42);
     }
 
-    public void BeSuccessfulWithExpectedValueAndReason()
+    public static void BeSuccessfulWithExpectedValueAndReason()
     {
         // Arrange
         int userId = 1;
@@ -53,7 +53,7 @@ public sealed class BeSuccessfulWithValueSnippets
             becauseArgs: userId);
     }
 
-    public void BeSuccessfulWithValueAssertion()
+    public static void BeSuccessfulWithValueAssertion()
     {
         // Arrange
         Result<string> result = Result<string>.Success(
@@ -65,7 +65,7 @@ public sealed class BeSuccessfulWithValueSnippets
                 value.Should().StartWith("Operation"));
     }
 
-    public void BeSuccessfulWithValueAssertionAndReason()
+    public static void BeSuccessfulWithValueAssertionAndReason()
     {
         // Arrange
         int minimumValue = 10;

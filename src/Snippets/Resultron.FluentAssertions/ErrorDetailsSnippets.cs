@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class ErrorDetailsSnippets
+public static class ErrorDetailsSnippets
 {
     // Non-Generic Result
 
-    public void HaveException()
+    public static void HaveException()
     {
         // Arrange
         Exception exception = new InvalidOperationException(
@@ -26,7 +26,7 @@ public sealed class ErrorDetailsSnippets
         result.Should().HaveException<InvalidOperationException>();
     }
 
-    public void HaveExceptionWithReason()
+    public static void HaveExceptionWithReason()
     {
         // Arrange
         Exception exception = new ArgumentException(
@@ -44,10 +44,9 @@ public sealed class ErrorDetailsSnippets
             "the operation should contain an argument exception");
     }
 
-    public void HaveExceptionWithFormattedReason()
+    public static void HaveExceptionWithFormattedReason(int userId = -1)
     {
         // Arrange
-        int userId = -1;
 
         Exception exception = new ArgumentOutOfRangeException(
             nameof(userId),
@@ -68,7 +67,7 @@ public sealed class ErrorDetailsSnippets
 
     // Generic Result<T>
 
-    public void GenericHaveException()
+    public static void GenericHaveException()
     {
         // Arrange
         Exception exception = new InvalidOperationException(
@@ -85,7 +84,7 @@ public sealed class ErrorDetailsSnippets
         result.Should().HaveException<InvalidOperationException>();
     }
 
-    public void GenericHaveExceptionWithReason()
+    public static void GenericHaveExceptionWithReason()
     {
         // Arrange
         Exception exception = new ArgumentException(
@@ -103,10 +102,9 @@ public sealed class ErrorDetailsSnippets
             "the operation should contain an argument exception");
     }
 
-    public void GenericHaveExceptionWithFormattedReason()
+    public static void GenericHaveExceptionWithFormattedReason(int userId = -1)
     {
         // Arrange
-        int userId = -1;
 
         Exception exception = new ArgumentOutOfRangeException(
             nameof(userId),

@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class BeFailureWithErrorSnippets
+public static class BeFailureWithErrorSnippets
 {
     // Non-Generic Result
 
-    public void BeFailureWithError()
+    public static void BeFailureWithError()
     {
         // Arrange
         Error expectedError = new(
@@ -22,7 +22,7 @@ public sealed class BeFailureWithErrorSnippets
         result.Should().BeFailureWithError(expectedError);
     }
 
-    public void BeFailureWithErrorWithReason()
+    public static void BeFailureWithErrorWithReason()
     {
         // Arrange
         Error expectedError = new(
@@ -37,7 +37,7 @@ public sealed class BeFailureWithErrorSnippets
             "the operation should fail with the expected error");
     }
 
-    public void BeFailureWithErrorWithFormattedReason()
+    public static void BeFailureWithErrorWithFormattedReason()
     {
         // Arrange
         int userId = -1;
@@ -57,7 +57,7 @@ public sealed class BeFailureWithErrorSnippets
 
     // Generic Result<T>
 
-    public void GenericBeFailureWithError()
+    public static void GenericBeFailureWithError()
     {
         // Arrange
         Error expectedError = new(
@@ -70,7 +70,7 @@ public sealed class BeFailureWithErrorSnippets
         result.Should().BeFailureWithError(expectedError);
     }
 
-    public void GenericBeFailureWithErrorWithReason()
+    public static void GenericBeFailureWithErrorWithReason()
     {
         // Arrange
         Error expectedError = new(
@@ -85,7 +85,7 @@ public sealed class BeFailureWithErrorSnippets
             "the operation should fail with the expected error");
     }
 
-    public void GenericBeFailureWithErrorWithFormattedReason()
+    public static void GenericBeFailureWithErrorWithFormattedReason()
     {
         // Arrange
         int userId = -1;

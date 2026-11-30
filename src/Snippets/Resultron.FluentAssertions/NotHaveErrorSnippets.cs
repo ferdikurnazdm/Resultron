@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class NotHaveErrorSnippets
+public static class NotHaveErrorSnippets
 {
     // Non-Generic Result
 
-    public void NotHaveError()
+    public static void NotHaveError()
     {
         // Arrange
         Result result = Result.Success();
@@ -18,7 +18,7 @@ public sealed class NotHaveErrorSnippets
         result.Should().NotHaveError();
     }
 
-    public void NotHaveErrorWithReason()
+    public static void NotHaveErrorWithReason()
     {
         // Arrange
         Result result = Result.Success();
@@ -28,7 +28,7 @@ public sealed class NotHaveErrorSnippets
             "the operation should complete without errors");
     }
 
-    public void NotHaveErrorWithFormattedReason()
+    public static void NotHaveErrorWithFormattedReason()
     {
         // Arrange
         int userId = 1;
@@ -43,7 +43,7 @@ public sealed class NotHaveErrorSnippets
 
     // Generic Result<T>
 
-    public void GenericNotHaveError()
+    public static void GenericNotHaveError()
     {
         // Arrange
         Result<int> result = Result<int>.Success(42);
@@ -52,7 +52,7 @@ public sealed class NotHaveErrorSnippets
         result.Should().NotHaveError();
     }
 
-    public void GenericNotHaveErrorWithReason()
+    public static void GenericNotHaveErrorWithReason()
     {
         // Arrange
         Result<string> result = Result<string>.Success(
@@ -63,7 +63,7 @@ public sealed class NotHaveErrorSnippets
             "the operation should complete without errors");
     }
 
-    public void GenericNotHaveErrorWithFormattedReason()
+    public static void GenericNotHaveErrorWithFormattedReason()
     {
         // Arrange
         int userId = 1;

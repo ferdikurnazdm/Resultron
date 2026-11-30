@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class HaveErrorCodeSnippets
+public static class HaveErrorCodeSnippets
 {
     // Non-Generic Result
 
-    public void HaveErrorCode()
+    public static void HaveErrorCode()
     {
         // Arrange
         Result result = Result.Failure(new Error(
@@ -20,7 +20,7 @@ public sealed class HaveErrorCodeSnippets
         result.Should().HaveErrorCode("Code");
     }
 
-    public void HaveErrorCodeWithReason()
+    public static void HaveErrorCodeWithReason()
     {
         // Arrange
         Result result = Result.Failure(new Error(
@@ -33,7 +33,7 @@ public sealed class HaveErrorCodeSnippets
             "the operation should fail with the expected error code");
     }
 
-    public void HaveErrorCodeWithFormattedReason()
+    public static void HaveErrorCodeWithFormattedReason()
     {
         // Arrange
         int userId = -1;
@@ -51,7 +51,7 @@ public sealed class HaveErrorCodeSnippets
 
     // Generic Result<T>
 
-    public void GenericHaveErrorCode()
+    public static void GenericHaveErrorCode()
     {
         // Arrange
         Result<int> result = Result<int>.Failure(new Error(
@@ -62,7 +62,7 @@ public sealed class HaveErrorCodeSnippets
         result.Should().HaveErrorCode("Code");
     }
 
-    public void GenericHaveErrorCodeWithReason()
+    public static void GenericHaveErrorCodeWithReason()
     {
         // Arrange
         Result<string> result = Result<string>.Failure(new Error(
@@ -75,7 +75,7 @@ public sealed class HaveErrorCodeSnippets
             "the operation should fail with the expected error code");
     }
 
-    public void GenericHaveErrorCodeWithFormattedReason()
+    public static void GenericHaveErrorCodeWithFormattedReason()
     {
         // Arrange
         int userId = -1;
