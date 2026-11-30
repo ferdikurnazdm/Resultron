@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class HaveErrorSnippets
+public static class HaveErrorSnippets
 {
     // Non-Generic Result
 
-    public void HaveError()
+    public static void HaveError()
     {
         // Arrange
         Result result = Result.Failure(new Error(
@@ -20,7 +20,7 @@ public sealed class HaveErrorSnippets
         result.Should().HaveError();
     }
 
-    public void HaveErrorWithReason()
+    public static void HaveErrorWithReason()
     {
         // Arrange
         Result result = Result.Failure(new Error(
@@ -32,7 +32,7 @@ public sealed class HaveErrorSnippets
             because: "the operation should produce an error");
     }
 
-    public void HaveErrorWithExpectedMessage()
+    public static void HaveErrorWithExpectedMessage()
     {
         // Arrange
         Result result = Result.Failure(new Error(
@@ -43,7 +43,7 @@ public sealed class HaveErrorSnippets
         result.Should().HaveError("Validation failed.");
     }
 
-    public void HaveErrorWithExpectedMessageAndReason()
+    public static void HaveErrorWithExpectedMessageAndReason()
     {
         // Arrange
         int userId = -1;
@@ -61,7 +61,7 @@ public sealed class HaveErrorSnippets
 
     // Generic Result<T>
 
-    public void GenericHaveError()
+    public static void GenericHaveError()
     {
         // Arrange
         Result<int> result = Result<int>.Failure(new Error(
@@ -72,7 +72,7 @@ public sealed class HaveErrorSnippets
         result.Should().HaveError();
     }
 
-    public void GenericHaveErrorWithReason()
+    public static void GenericHaveErrorWithReason()
     {
         // Arrange
         Result<string> result = Result<string>.Failure(new Error(
@@ -84,7 +84,7 @@ public sealed class HaveErrorSnippets
             because: "the operation should produce an error");
     }
 
-    public void GenericHaveErrorWithExpectedMessage()
+    public static void GenericHaveErrorWithExpectedMessage()
     {
         // Arrange
         Result<int> result = Result<int>.Failure(new Error(
@@ -95,7 +95,7 @@ public sealed class HaveErrorSnippets
         result.Should().HaveError("Validation failed.");
     }
 
-    public void GenericHaveErrorWithExpectedMessageAndReason()
+    public static void GenericHaveErrorWithExpectedMessageAndReason()
     {
         // Arrange
         int userId = -1;

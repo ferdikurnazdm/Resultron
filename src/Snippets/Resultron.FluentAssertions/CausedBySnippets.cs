@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class CausedBySnippets
+public static class CausedBySnippets
 {
     // Non-Generic Result
 
-    public void HaveCausedBy()
+    public static void HaveCausedBy()
     {
         // Arrange
         Exception exception = new InvalidOperationException(
@@ -26,7 +26,7 @@ public sealed class CausedBySnippets
         result.Should().HaveCausedBy<InvalidOperationException>();
     }
 
-    public void HaveCausedByWithReason()
+    public static void HaveCausedByWithReason()
     {
         // Arrange
         Exception exception = new ArgumentException(
@@ -44,11 +44,9 @@ public sealed class CausedBySnippets
             "the operation should fail due to an invalid argument");
     }
 
-    public void HaveCausedByWithFormattedReason()
+    public static void HaveCausedByWithFormattedReason(int userId = -1)
     {
         // Arrange
-        int userId = -1;
-
         Exception exception = new ArgumentOutOfRangeException(
             nameof(userId),
             "User ID must be positive.");
@@ -68,7 +66,7 @@ public sealed class CausedBySnippets
 
     // Generic Result<T>
 
-    public void GenericHaveCausedBy()
+    public static void GenericHaveCausedBy()
     {
         // Arrange
         Exception exception = new InvalidOperationException(
@@ -85,7 +83,7 @@ public sealed class CausedBySnippets
         result.Should().HaveCausedBy<InvalidOperationException>();
     }
 
-    public void GenericHaveCausedByWithReason()
+    public static void GenericHaveCausedByWithReason()
     {
         // Arrange
         Exception exception = new ArgumentException(
@@ -103,11 +101,9 @@ public sealed class CausedBySnippets
             "the operation should fail due to an invalid argument");
     }
 
-    public void GenericHaveCausedByWithFormattedReason()
+    public static void GenericHaveCausedByWithFormattedReason(int userId = -1)
     {
         // Arrange
-        int userId = -1;
-
         Exception exception = new ArgumentOutOfRangeException(
             nameof(userId),
             "User ID must be positive.");

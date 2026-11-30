@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class NotHaveValueSnippets
+public static class NotHaveValueSnippets
 {
     // Generic Result<T>
 
-    public void NotHaveValue()
+    public static void NotHaveValue()
     {
         // Arrange
         Result<int> result = Result<int>.Failure(new Error(
@@ -20,7 +20,7 @@ public sealed class NotHaveValueSnippets
         result.Should().NotHaveValue();
     }
 
-    public void NotHaveValueWithReason()
+    public static void NotHaveValueWithReason()
     {
         // Arrange
         Result<string> result = Result<string>.Failure(new Error(
@@ -32,7 +32,7 @@ public sealed class NotHaveValueSnippets
             "the operation should not return a value when it fails");
     }
 
-    public void NotHaveValueWithFormattedReason()
+    public static void NotHaveValueWithFormattedReason()
     {
         // Arrange
         int userId = -1;

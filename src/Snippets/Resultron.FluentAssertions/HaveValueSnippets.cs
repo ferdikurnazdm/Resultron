@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class HaveValueSnippets
+public static class HaveValueSnippets
 {
     // Generic Result<T>
 
-    public void HaveValue()
+    public static void HaveValue()
     {
         // Arrange
         Result<int> result = Result<int>.Success(42);
@@ -18,7 +18,7 @@ public sealed class HaveValueSnippets
         result.Should().HaveValue();
     }
 
-    public void HaveValueWithReason()
+    public static void HaveValueWithReason()
     {
         // Arrange
         Result<int> result = Result<int>.Success(42);
@@ -28,7 +28,7 @@ public sealed class HaveValueSnippets
             because: "the operation should return a valid value");
     }
 
-    public void HaveValueWithExpectedValue()
+    public static void HaveValueWithExpectedValue()
     {
         // Arrange
         Result<int> result = Result<int>.Success(42);
@@ -38,7 +38,7 @@ public sealed class HaveValueSnippets
             expectedValue: 42);
     }
 
-    public void HaveValueWithExpectedValueAndReason()
+    public static void HaveValueWithExpectedValueAndReason()
     {
         // Arrange
         int userId = 1;
@@ -52,7 +52,7 @@ public sealed class HaveValueSnippets
             becauseArgs: userId);
     }
 
-    public void HaveValueWithValueAssertion()
+    public static void HaveValueWithValueAssertion()
     {
         // Arrange
         Result<string> result = Result<string>.Success(
@@ -64,7 +64,7 @@ public sealed class HaveValueSnippets
                 value.Should().StartWith("Operation"));
     }
 
-    public void HaveValueWithValueAssertionAndReason()
+    public static void HaveValueWithValueAssertionAndReason()
     {
         // Arrange
         int minimumValue = 10;

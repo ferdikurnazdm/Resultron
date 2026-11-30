@@ -5,11 +5,11 @@ using Resultron.FluentAssertions;
 
 namespace Snippets.Resultron.FluentAssertions;
 
-public sealed class BeSuccessfulSnippets
+public static class BeSuccessfulSnippets
 {
     // Non-Generic Result
 
-    public void BeSuccessful()
+    public static void BeSuccessful()
     {
         // Arrange
         Result result = Result.Success();
@@ -18,7 +18,7 @@ public sealed class BeSuccessfulSnippets
         result.Should().BeSuccessful();
     }
 
-    public void BeSuccessfulWithReason()
+    public static void BeSuccessfulWithReason()
     {
         // Arrange
         Result result = Result.Success();
@@ -28,7 +28,7 @@ public sealed class BeSuccessfulSnippets
             "the operation should complete successfully");
     }
 
-    public void BeSuccessfulWithFormattedReason()
+    public static void BeSuccessfulWithFormattedReason()
     {
         // Arrange
         int userId = 1;
@@ -43,7 +43,7 @@ public sealed class BeSuccessfulSnippets
 
     // Generic Result<T>
 
-    public void GenericBeSuccessful()
+    public static void GenericBeSuccessful()
     {
         // Arrange
         Result<int> result = Result<int>.Success(42);
@@ -52,7 +52,7 @@ public sealed class BeSuccessfulSnippets
         result.Should().BeSuccessful();
     }
 
-    public void GenericBeSuccessfulWithReason()
+    public static void GenericBeSuccessfulWithReason()
     {
         // Arrange
         Result<string> result = Result<string>.Success("Operation completed.");
@@ -62,7 +62,7 @@ public sealed class BeSuccessfulSnippets
             "the operation should return a successful result");
     }
 
-    public void GenericBeSuccessfulWithFormattedReason()
+    public static void GenericBeSuccessfulWithFormattedReason()
     {
         // Arrange
         int userId = 1;
